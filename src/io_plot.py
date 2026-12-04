@@ -24,6 +24,11 @@ def wczytaj_dane(sciezka):
         pandas.DataFrame: wczytane dane.
     """
     df = pd.read_csv(sciezka)
+
+    df = df.dropna(subset=["HR (bpm)"])
+    df = df[df["HR (bpm)"].between(30, 220)]
+    df = df.drop_duplicates(subset=["czas (s)"], keep="first")
+
     return df
 
 
@@ -51,3 +56,15 @@ def rysuj_wykres(df, plik_wyjsciowy):
     plt.savefig(plik_wyjsciowy)
     plt.close()
     return plik_wyjsciowy
+
+#---przed---
+#Liczba wierszy: 201
+#Wartosci HR:    198  (bez brakow danych)
+#Srednie HR:     63.2 bpm
+#Maksymalne HR:  247.0 bpm
+
+#---po---
+#Liczba wierszy: 165
+#Wartosci HR:    165  (bez brakow danych)
+#Srednie HR:     72.5 bpm
+#Maksymalne HR:  77.0 bpm
