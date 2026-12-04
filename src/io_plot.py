@@ -23,7 +23,7 @@ def wczytaj_dane(sciezka):
     Returns:
         pandas.DataFrame: wczytane dane.
     """
-    df = pd.read_csv("C:/Users/student/Desktop/203682/repozytorium_Borecka_Bigus/data/hr_signal.csv")
+    df = pd.read_csv(sciezka)
     # TODO: zastap ponizsze faktycznym wczytaniem pliku CSV
     return df
 
